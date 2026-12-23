@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Multi-View</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="setup-screen">
+      <h1>Video Multi-View</h1>
+      <form id="setup-form">
+        <label>
+          Stream 1 YouTube URL
+          <input type="url" id="url-1" required />
+        </label>
+        <label>
+          Stream 2 YouTube URL
+          <input type="url" id="url-2" required />
+        </label>
+        <label>
+          Stream 3 YouTube URL (optional)
+          <input type="url" id="url-3" />
+        </label>
+        <button type="submit">Start Watching</button>
+      </form>
+    </section>
+
+    <div id="view-mode-switcher" class="view-mode-switcher" hidden>
+      <button type="button" class="mode-btn" data-mode="spotlight">Spotlight</button>
+      <button type="button" class="mode-btn" data-mode="equal">Equal</button>
+      <button type="button" class="mode-btn" data-mode="theater">Theater</button>
+    </div>
+
+    <section id="stream-grid" class="stream-grid" hidden>
+      <div class="stream-wrapper" id="stream-wrapper-0" data-index="0">
+        <div class="player-mount" id="player-0"></div>
+        <div class="stream-label" id="label-0"></div>
+      </div>
+      <div class="stream-wrapper" id="stream-wrapper-1" data-index="1">
+        <div class="player-mount" id="player-1"></div>
+        <div class="stream-label" id="label-1"></div>
+      </div>
+      <div class="stream-wrapper" id="stream-wrapper-2" data-index="2">
+        <div class="player-mount" id="player-2"></div>
+        <div class="stream-label" id="label-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
