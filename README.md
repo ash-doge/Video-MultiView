@@ -25,10 +25,3 @@ Open the printed local URL in a browser.
 node --test
 ```
 
-## Deploying to GitHub Pages
-
-1. Push this repository to GitHub.
-2. In the repository's Settings → Pages, set the source to the `main`
-   branch, root folder (`/`).
-3. GitHub will publish `index.html` at the provided `github.io` URL —
-   no further build step is required since this is a static site.
