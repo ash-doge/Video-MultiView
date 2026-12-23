@@ -1,0 +1,197 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #111;
+  color: #eee;
+}
+
+#setup-screen {
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+#setup-form label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+#setup-form input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+}
+
+#setup-form button {
+  padding: 10px 16px;
+  font-size: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.stream-grid {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  align-items: start;
+}
+
+/* Spotlight mode: primary large and emphasized, secondary stream(s) small */
+.stream-grid.layout-2.mode-spotlight {
+  grid-template-columns: 3fr 1fr;
+}
+
+.stream-grid.layout-2.mode-spotlight .stream-wrapper.primary {
+  grid-column: 1;
+}
+
+.stream-grid.layout-2.mode-spotlight .stream-wrapper.secondary {
+  grid-column: 2;
+}
+
+.stream-grid.layout-3.mode-spotlight {
+  grid-template-columns: 3fr 1fr;
+  grid-template-rows: repeat(2, 1fr);
+}
+
+/* Primary spans both rows in the wide left column; the two secondaries are
+   left to grid auto-placement, which fills the only remaining cells
+   (column 2, row 1 and row 2) in DOM order. */
+.stream-grid.layout-3.mode-spotlight .stream-wrapper.primary {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+/* Equal/Pyramid mode: all streams are similarly sized */
+.stream-grid.layout-2.mode-equal {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.stream-grid.layout-2.mode-equal .stream-wrapper.primary {
+  grid-column: 1;
+}
+
+.stream-grid.layout-2.mode-equal .stream-wrapper.secondary {
+  grid-column: 2;
+}
+
+.stream-grid.layout-3.mode-equal {
+  /* Auto-sized (not 1fr) columns so each column hugs its video's actual
+     width instead of leaving leftover centering space around it, then the
+     whole pair is centered as a block - this makes column-gap the real,
+     only gap between the two bottom videos. */
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  column-gap: 6px;
+}
+
+.stream-grid.layout-3.mode-equal .stream-wrapper {
+  justify-self: center;
+}
+
+.stream-grid.layout-3.mode-equal .stream-wrapper.primary {
+  grid-column: 1 / span 2;
+}
+
+/* Sized from viewport height (not column width) so all 3 streams reliably
+   fit on screen without scrolling, regardless of window shape; width is
+   derived from height via the player's 16:9 aspect ratio. Primary is only
+   slightly larger than the two secondaries. */
+.stream-grid.layout-3.mode-equal .player-mount {
+  width: auto;
+  height: 38vh;
+}
+
+.stream-grid.layout-3.mode-equal .stream-wrapper.primary .player-mount {
+  height: 42vh;
+}
+
+/* Theater mode: primary fills the full width on top; secondary stream(s)
+   are smaller and sit side by side underneath it, rather than each being
+   stacked full-width in their own row. */
+.stream-grid.mode-theater {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.stream-grid.mode-theater .stream-wrapper.primary {
+  grid-column: 1 / span 2;
+}
+
+/* 2-stream: only one secondary exists, so center it at a reduced width
+   instead of stretching it across both columns. */
+.stream-grid.layout-2.mode-theater .stream-wrapper.secondary {
+  grid-column: 1 / span 2;
+  justify-self: center;
+  width: 45%;
+}
+
+.stream-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+.stream-wrapper.primary {
+  order: -1;
+}
+
+.stream-wrapper.secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.player-mount {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.stream-wrapper.primary .player-mount {
+  outline: 4px solid #2d7dd2;
+}
+
+.stream-label {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.view-mode-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+}
+
+.view-mode-switcher .mode-btn {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  background: #222;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.view-mode-switcher .mode-btn.active {
+  background: #2d7dd2;
+  border-color: #2d7dd2;
+}
